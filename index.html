@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Promote Your Event</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px;
+    background: #eef0f6;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222; line-height: 1.5;
+  }
+  .wrap {
+    max-width: 720px; margin: 0 auto;
+    background: #fff; border-radius: 8px; overflow: hidden;
+    box-shadow: 0 2px 14px rgba(20,30,80,0.10);
+  }
+
+  /* Hero */
+  .hero { background: #344ca1; color: #fff; padding: 30px 28px; text-align: center; }
+  .hero .eyebrow { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #e8c34a; font-weight: bold; margin-bottom: 8px; }
+  .hero h1 { margin: 0 0 8px 0; font-size: 28px; line-height: 1.2; }
+  .hero p { margin: 0; font-size: 15px; color: #dfe3f5; }
+
+  .body { padding: 28px; }
+
+  /* Step heading */
+  .step { display: flex; align-items: center; margin: 0 0 16px 0; }
+  .step .num {
+    width: 28px; height: 28px; flex: 0 0 28px; background: #344ca1; color: #fff;
+    border-radius: 50%; text-align: center; line-height: 28px; font-weight: bold; font-size: 15px; margin-right: 12px;
+  }
+  .step .title { font-size: 18px; font-weight: bold; color: #344ca1; }
+
+  .section { margin-bottom: 30px; }
+
+  label.fld { display: block; font-size: 13px; font-weight: bold; color: #555; margin: 0 0 5px 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+  input[type=text], input[type=date] {
+    width: 100%; padding: 11px 12px; border: 1px solid #cfd4e4; border-radius: 6px;
+    font-size: 15px; font-family: inherit; color: #222; background: #fff;
+  }
+  input:focus { outline: none; border-color: #344ca1; }
+  .row2 { display: flex; flex-wrap: wrap; gap: 14px; }
+  .row2 > div { flex: 1; min-width: 200px; }
+
+  /* Tier cards */
+  .tiers { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; }
+  .tier {
+    flex: 1; min-width: 240px; border: 1px solid #d9dce8; border-radius: 6px;
+    padding: 18px 18px 18px 18px; cursor: pointer; position: relative; background: #fff; transition: box-shadow .12s;
+  }
+  .tier .accent { position: absolute; top: 0; left: 0; right: 0; height: 5px; border-radius: 6px 6px 0 0; }
+  .tier.boost .accent { background: #006565; }
+  .tier.spotlight .accent { background: #344ca1; }
+  .tier.premier .accent { background: #c79a2e; }
+  .tier .name { font-size: 13px; letter-spacing: 1px; text-transform: uppercase; font-weight: bold; margin-top: 6px; }
+  .tier.boost .name { color: #006565; }
+  .tier.spotlight .name { color: #344ca1; }
+  .tier.premier .name { color: #c79a2e; }
+  .tier .price { font-size: 26px; font-weight: bold; color: #222; margin: 4px 0 2px; }
+  .tier .price span { font-size: 14px; font-weight: normal; color: #666; }
+  .tier .desc { font-size: 12px; color: #888; margin-bottom: 12px; }
+  .tier ul { margin: 0; padding-left: 18px; font-size: 13px; color: #333; }
+  .tier ul li { margin-bottom: 6px; }
+  .tier .ribbon {
+    position: absolute; top: -11px; left: 16px; background: #e8c34a; color: #344ca1;
+    font-size: 10px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase;
+    padding: 3px 9px; border-radius: 3px; z-index: 10;
+  }
+  .tier .check { position: absolute; top: 14px; right: 14px; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #cfd4e4; }
+  .tier.selected { box-shadow: inset 0 0 0 2px #344ca1; border-color: #344ca1; }
+  .tier.selected .check { background: #344ca1; border-color: #344ca1; }
+  .tier.selected .check::after { content: "\2713"; color: #fff; font-size: 13px; position: absolute; top: -1px; left: 3px; font-weight: bold; }
+
+  /* Duration */
+  .dur { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-end; }
+  .dur > div { flex: 1; min-width: 200px; }
+  .stepper { display: flex; align-items: stretch; border: 1px solid #cfd4e4; border-radius: 6px; overflow: hidden; width: 100%; }
+  .stepper button {
+    width: 46px; border: none; background: #f1f3fa; color: #344ca1; font-size: 22px; font-weight: bold; cursor: pointer;
+  }
+  .stepper button:disabled { color: #c2c7d8; cursor: not-allowed; }
+  .stepper .val { flex: 1; text-align: center; line-height: 44px; font-size: 16px; font-weight: bold; }
+  .startline { font-size: 13px; color: #666; margin-top: 8px; }
+
+  /* Summary */
+  .summary { background: #f6f7fb; border: 1px solid #e2e5ef; border-radius: 8px; padding: 20px 22px; }
+  .summary .line { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 8px; color: #333; }
+  .summary .window { font-size: 13px; color: #666; margin: 10px 0 14px; }
+  .summary .total { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #e2e5ef; padding-top: 14px; }
+  .summary .total .lbl { font-size: 15px; font-weight: bold; color: #222; }
+  .summary .total .amt { font-size: 28px; font-weight: bold; color: #344ca1; }
+  .note { font-size: 12px; color: #8a6d1f; background: #fdf6e3; border: 1px solid #f0e3b8; border-radius: 5px; padding: 7px 10px; margin-top: 10px; display: none; }
+
+  .cta { width: 100%; margin-top: 18px; background: #e8c34a; color: #344ca1; font-weight: bold; font-size: 17px; border: none; border-radius: 6px; padding: 15px; cursor: pointer; }
+  .cta:hover { background: #e0b734; }
+
+  .handoff { display: none; margin-top: 16px; border: 1px dashed #b9c0db; border-radius: 6px; padding: 14px 16px; background: #fafbfe; font-size: 13px; color: #444; }
+  .handoff .h { font-weight: bold; color: #344ca1; margin-bottom: 8px; font-size: 13px; }
+  .handoff code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; }
+  .handoff .meta { color: #666; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">LorainCounty.com Community Calendar</div>
+    <h1>Promote Your Event</h1>
+    <p>Pick a level and how long to run it. Promotion ends on your event date by default.</p>
+  </div>
+
+  <div class="body">
+
+    <!-- STEP 1 -->
+    <div class="section">
+      <div class="step"><div class="num">1</div><div class="title">Your Event</div></div>
+      <div class="row2">
+        <div style="flex:2;">
+          <label class="fld" for="eventName">Event Name</label>
+          <input type="text" id="eventName" placeholder="Enter your event name">
+        </div>
+        <div>
+          <label class="fld" for="eventDate">Event Date</label>
+          <input type="date" id="eventDate">
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="section">
+      <div class="step"><div class="num">2</div><div class="title">Choose Your Level</div></div>
+      <div class="tiers">
+
+        <div class="tier boost" data-tier="boost" data-rate="45">
+          <div class="accent"></div>
+          <div class="check"></div>
+          <div class="name">Boost</div>
+          <div class="price">$45 <span>/ week</span></div>
+          <div class="desc">Get noticed on the calendar</div>
+          <ul>
+            <li>Top placement in Featured Events</li>
+            <li>A "Promoted" badge on your listing</li>
+            <li>Add extra photos or video to your event</li>
+          </ul>
+        </div>
+
+        <div class="tier spotlight selected" data-tier="spotlight" data-rate="90">
+          <div class="ribbon">Most Popular</div>
+          <div class="accent"></div>
+          <div class="check"></div>
+          <div class="name">Spotlight</div>
+          <div class="price">$90 <span>/ week</span></div>
+          <div class="desc">Stand out across the site</div>
+          <ul>
+            <li>Everything in Boost</li>
+            <li>Custom header image on your event</li>
+            <li>Included in our Weekly Update email</li>
+            <li>Your name in the sitewide text sponsor slot</li>
+          </ul>
+        </div>
+
+        <div class="tier premier" data-tier="premier" data-rate="180">
+          <div class="accent"></div>
+          <div class="check"></div>
+          <div class="name">Premier</div>
+          <div class="price">$180 <span>/ week</span></div>
+          <div class="desc">Maximum reach</div>
+          <ul>
+            <li>Everything in Spotlight</li>
+            <li>Featured on the LorainCounty.com home page</li>
+            <li>Your logo in the sitewide image sponsor slot</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="section">
+      <div class="step"><div class="num">3</div><div class="title">Choose Duration</div></div>
+      <div class="dur">
+        <div>
+          <label class="fld">Number of Weeks</label>
+          <div class="stepper">
+            <button type="button" id="weekMinus">&minus;</button>
+            <div class="val"><span id="weekVal">1</span> <span id="weekWord">week</span></div>
+            <button type="button" id="weekPlus">+</button>
+          </div>
+          <div class="startline">Starts <strong id="startDate">--</strong></div>
+        </div>
+        <div>
+          <label class="fld" for="endDate">Promotion Ends</label>
+          <input type="date" id="endDate">
+          <div class="startline">Defaults to your event date. End earlier if you like.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="section">
+      <div class="step"><div class="num">4</div><div class="title">Order Summary</div></div>
+      <div class="summary">
+        <div class="line"><span id="sumTier">Spotlight promotion</span><span id="sumWeeks">1 week</span></div>
+        <div class="window">Runs <strong id="sumStart">--</strong> to <strong id="sumEnd">--</strong></div>
+        <div class="total"><span class="lbl">Total</span><span class="amt" id="sumTotal">$90</span></div>
+        <div class="note" id="minNote">Full-week minimum applied. There isn't room for a full week of lead time before your event, so it runs from the earliest start date through your event date at the one-week rate.</div>
+      </div>
+      <button class="cta" id="continueBtn">Continue to Checkout</button>
+
+      <div class="handoff" id="handoff">
+        <div class="h">Hands off to existing checkout with:</div>
+        <div><code id="hoLabel"></code></div>
+        <div><code id="hoAmount"></code></div>
+        <div class="meta" id="hoMeta"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function () {
+  var rates = { boost: 45, spotlight: 90, premier: 180 };
+  var tierNames = { boost: "Boost", spotlight: "Spotlight", premier: "Premier" };
+
+  var selectedTier = "spotlight";
+  var weeks = 1;
+
+  var MS_DAY = 86400000;
+
+  function midnight(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function today() { return midnight(new Date()); }
+  function tomorrow() { return new Date(today().getTime() + MS_DAY); }
+  function addDays(d, n) { return new Date(d.getTime() + n * MS_DAY); }
+  function daysBetween(a, b) { return Math.round((midnight(b) - midnight(a)) / MS_DAY); }
+  // Earliest a promotion can start: at least one day out, landing on Tue-Sat
+  // (skips Sun/Mon) so staff have a day to place the ad.
+  function nextStartFloor() {
+    var d = addDays(today(), 1);
+    while (d.getDay() === 0 || d.getDay() === 1) { d = addDays(d, 1); }
+    return d;
+  }
+  function parseInput(v) { if (!v) return null; var p = v.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function toInput(d) {
+    var m = ("0" + (d.getMonth() + 1)).slice(-2), day = ("0" + d.getDate()).slice(-2);
+    return d.getFullYear() + "-" + m + "-" + day;
+  }
+  function fmt(d) {
+    return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  }
+
+  var eventNameEl = document.getElementById("eventName");
+  var eventDateEl = document.getElementById("eventDate");
+  var endDateEl = document.getElementById("endDate");
+
+  // Prefill from URL params, else sample defaults so the mockup is populated
+  var params = new URLSearchParams(window.location.search);
+  eventNameEl.value = params.get("eventname") || "Summer Concert Series";
+  var ev = params.get("eventdate");
+  if (ev && parseInput(ev)) {
+    eventDateEl.value = ev;
+  } else {
+    eventDateEl.value = toInput(addDays(today(), 24)); // default ~3.4 weeks out
+  }
+  endDateEl.value = eventDateEl.value;
+
+  function maxWeeksFor(endD) {
+    return Math.max(1, Math.floor(daysBetween(nextStartFloor(), endD) / 7));
+  }
+
+  function recompute() {
+    var eventD = parseInput(eventDateEl.value);
+    var endD = parseInput(endDateEl.value);
+
+    // Guard: the event must be on or after the earliest possible start date
+    var earliest = nextStartFloor();
+    if (!eventD || eventD < earliest) {
+      document.getElementById("sumTotal").textContent = "--";
+      return;
+    }
+
+    // End date bounds: between (earliest start + 7, or the event date if sooner) and the event date.
+    // The "+7" floor guarantees at least a full week can be built from the earliest start; for
+    // events too soon for that, the picker locks to the event date and the sub-week minimum applies.
+    var minEnd = addDays(earliest, 7);
+    if (eventD < minEnd) minEnd = eventD;
+    if (!endD || endD > eventD) { endD = eventD; endDateEl.value = toInput(endD); }
+    if (endD < minEnd) { endD = eventD; endDateEl.value = toInput(endD); }
+    endDateEl.min = toInput(minEnd);
+    endDateEl.max = toInput(eventD);
+
+    // Cap weeks to what fits between today and end date
+    var maxW = maxWeeksFor(endD);
+    if (weeks > maxW) weeks = maxW;
+    if (weeks < 1) weeks = 1;
+
+    var rate = rates[selectedTier];
+
+    // Start = end - weeks*7. Clamp only when the start would fall before the earliest
+    // allowable start (Tue-Sat, one day out). Shortening the end date alone slides the
+    // window earlier at the same price and must not clamp.
+    var idealStart = addDays(endD, -weeks * 7);
+    var clamped = false, startD;
+    if (idealStart < earliest) {
+      startD = earliest;
+      clamped = true;
+      weeks = Math.max(1, Math.floor(daysBetween(earliest, endD) / 7)); // charge only full weeks that fit
+    } else {
+      startD = idealStart;
+    }
+
+    var total = weeks * rate;
+
+    // Update duration UI
+    document.getElementById("weekVal").textContent = weeks;
+    document.getElementById("weekWord").textContent = weeks === 1 ? "week" : "weeks";
+    document.getElementById("startDate").textContent = fmt(startD);
+    document.getElementById("weekMinus").disabled = (weeks <= 1);
+    document.getElementById("weekPlus").disabled = (weeks >= maxW);
+
+    // Update summary
+    document.getElementById("sumTier").textContent = tierNames[selectedTier] + " promotion";
+    document.getElementById("sumWeeks").textContent = weeks + (weeks === 1 ? " week" : " weeks");
+    document.getElementById("sumStart").textContent = fmt(startD);
+    document.getElementById("sumEnd").textContent = fmt(endD);
+    document.getElementById("sumTotal").textContent = "$" + total;
+    document.getElementById("minNote").style.display = clamped ? "block" : "none";
+
+    // Stash for hand-off demo
+    window._order = {
+      label: tierNames[selectedTier] + " Promotion: " + (eventNameEl.value || "Untitled") + " (" + weeks + (weeks === 1 ? " week" : " weeks") + ")",
+      amount: total,
+      tier: selectedTier, rate: rate, weeks: weeks,
+      start: toInput(startD), end: toInput(endD),
+      eventName: eventNameEl.value, eventDate: toInput(eventD)
+    };
+  }
+
+  // Tier selection
+  document.querySelectorAll(".tier").forEach(function (card) {
+    card.addEventListener("click", function () {
+      document.querySelectorAll(".tier").forEach(function (c) { c.classList.remove("selected"); });
+      card.classList.add("selected");
+      selectedTier = card.getAttribute("data-tier");
+      recompute();
+    });
+  });
+
+  // Stepper
+  document.getElementById("weekMinus").addEventListener("click", function () { weeks--; recompute(); });
+  document.getElementById("weekPlus").addEventListener("click", function () { weeks++; recompute(); });
+
+  // Date / name changes
+  eventDateEl.addEventListener("change", function () {
+    endDateEl.value = eventDateEl.value; // reset end to new event date
+    weeks = maxWeeksFor(parseInput(endDateEl.value)); // default to full run
+    recompute();
+  });
+  endDateEl.addEventListener("change", recompute);
+  eventNameEl.addEventListener("input", recompute);
+
+  // Continue button: show the hand-off payload (mockup only)
+  document.getElementById("continueBtn").addEventListener("click", function () {
+    var o = window._order; if (!o) return;
+    document.getElementById("hoLabel").textContent = "Line item: " + o.label;
+    document.getElementById("hoAmount").textContent = "Amount: $" + o.amount + ".00";
+    document.getElementById("hoMeta").textContent =
+      "Metadata: tier=" + o.tier + ", rate=" + o.rate + ", weeks=" + o.weeks +
+      ", start=" + o.start + ", end=" + o.end + ", event=\"" + o.eventName + "\", eventDate=" + o.eventDate;
+    document.getElementById("handoff").style.display = "block";
+  });
+
+  // Init: default weeks to the full available run
+  weeks = maxWeeksFor(parseInput(endDateEl.value));
+  recompute();
+})();
+</script>
+</body>
+</html>
